@@ -10,11 +10,13 @@ P = market-implied approval probability
 P* = model approval probability
 ```
 
-The market-implied probability is:
+The approval probability implied by the assumed scenario prices is:
 
 ```text
 P = (S - F) / (A - F)
 ```
+
+This is a two-scenario pricing weight conditional on `A` and `F`, with no discounting. It is not an independently observed approval forecast and does not separate risk premia from expectations.
 
 The break-even approval probability can also be written in return space:
 
@@ -27,7 +29,7 @@ where:
 - `U` is the upside return if approved
 - `D` is the downside return if the event fails
 
-The model probability estimate `P*` is not meant to be magic. A checklist makes the judgement explicit:
+The checklist structures the judgement behind the model probability estimate `P*`:
 
 - endpoint strength
 - safety
@@ -44,3 +46,11 @@ edge = P* - P
 ```
 
 That edge is only useful if the scenario prices and downside are realistic.
+
+## Cytokinetics Source Inputs
+
+The source is *Platypus Partners Final Presentation*, page 11 for the scoring rule and page 12 for the Cytokinetics case. The case reports `S = $60.32`, `A = $71.19`, `F = $43.77` and `P* = 90%`, but does not give the five numeric checklist scores. The CSV preserves the reported 90% and leaves the score fields missing. The valuation, probability chart and case-specific sizing diagnostic all use that reported probability.
+
+Recalculating from the displayed prices gives `P = 60.3574%` and a gap of `29.6426` percentage points. The slide reports `60.37%` and `29.63` percentage points. Both reported and recalculated figures are shown in the notebook; the displayed prices are not changed to force an exact match.
+
+The separate checklist sensitivity table uses illustrative total scores. A total of 6 gives 100% under the bounded formula, while 8 gives 90%. Neither total establishes the missing item-level scores. The 100% boundary is a consequence of the scoring rule, not evidence of certain approval or a Cytokinetics forecast.

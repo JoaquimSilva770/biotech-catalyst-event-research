@@ -78,11 +78,14 @@ biotech-catalyst-event-research/
 2. `02_probability_gap_case_study.ipynb`
    - reconstructs the Cytokinetics-style case study
    - calculates market-implied approval probability from approval/failure prices
-   - applies a checklist-based model probability estimate
+   - uses the presentation's reported 90% model probability consistently
+   - shows the checklist formula separately as a score-sensitivity example
 
 3. `03_position_sizing_sanity_checks.ipynb`
    - turns probability edge into capped position sizing examples
    - compares expected return and simple risk diagnostics
+
+The Cytokinetics presentation reports a 90% model probability but does not give item-level checklist scores. Those fields are left missing in the case data. The sensitivity example illustrates the scoring formula; it does not reconstruct the missing scores or provide a new Cytokinetics estimate.
 
 ## How To Run
 
