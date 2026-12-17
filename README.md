@@ -1,109 +1,40 @@
-# Biotech Catalyst Event Research
+# Biotech catalyst event study
 
-This repo reconstructs the biotech catalyst sleeve from UK Investment Competition work in Python.
+Three companies in our sample received FDA approval and still underperformed the S&P 500 over the event window. I wanted to know how often an investment would have to pay off to cover the losses when a decision went against us.
 
-The original work was built in Excel and presented as part of a broader portfolio. This repo narrows the focus to one piece: FDA/PDUFA biotech catalysts, where the core question was whether the market-implied approval probability looked too low relative to a model-scored probability estimate.
+I originally worked on this part of the 2025 UK Investment Competition in Excel. Here I reconstruct the biotech analysis in Python, from the event returns to our valuation of Cytokinetics.
 
-## Research Idea
+## What happened around the decisions?
 
-Small and mid-cap biotech names can move sharply around dated regulatory events. Each catalyst is treated as a two-scenario problem:
+I measured each stock's return from the close before the decision to the close five trading days afterwards, then subtracted the S&P 500 return over the same period.
 
-- approval or positive regulatory outcome
-- CRL/failure or negative regulatory outcome
+| FDA outcome | Events | Mean abnormal return | Median abnormal return |
+|---|---:|---:|---:|
+| Approval | 12 | +17.7% | +8.8% |
+| Complete response letter (CRL) | 3 | -13.7% | -15.5% |
 
-For each event, abnormal return is measured over the same event window used in the presentation:
+Precigen outperformed the index by 125.9 percentage points in this window. That one observation helps explain why the mean approval return is twice the median. Using the two means gives a break-even approval probability of 43.6%. Using the medians raises it to 63.7%. With only three CRLs, the downside estimate is particularly uncertain.
 
-```text
-abnormal return = stock return - S&P 500 return
-event window = close at t-1 to close at t+5
-```
+[Notebook 01](notebooks/01_event_study_and_payoffs.ipynb) shows the distributions and both calculations. The [event data](data/biotech_event_returns.csv) includes the stock and benchmark returns for each decision.
 
-The deck used a 2025 sample of 15 small/mid-cap biotech FDA decisions before October:
+## Cytokinetics
 
-- 12 approvals
-- 3 CRLs
-- observed approval rate of 80%
-- approval abnormal return mean around 17.7%
-- CRL abnormal return mean around -13.7%
-- mean-template break-even approval probability around 43.6%
+At a share price of `$60.32`, our approval and failure scenarios of `$71.19` and `$43.77` implied an approval probability of about 60.36%. Our presentation used 90% for the case. The gap depends on both price assumptions and the assessment of the drug.
 
-The point is not that approval probability gaps are free money. The point is that dated catalysts can be modelled explicitly, with scenario payoffs, break-even probabilities, model probability scores, and strict position sizing.
+[Notebook 02](notebooks/02_probability_gap_case_study.ipynb) reconciles the numbers with the presentation. The five individual checklist scores were unavailable, so I kept those fields blank and illustrated the scoring rule separately.
 
-## What This Repo Shows
+[Notebook 03](notebooks/03_position_sizing_sanity_checks.ipynb) varies the probability estimate while keeping both scenario prices fixed. It compares expected returns with an illustrative capped allocation. The [model notes](docs/catalyst_probability_model.md) cover the assumptions and the [limitations](docs/limitations.md) explain where the estimates are sensitive.
 
-- event-study return cleaning
-- approval vs CRL payoff summaries
-- market-implied approval probability extraction
-- break-even approval probability math
-- checklist-based model probability estimates
-- probability gap / edge calculation
-- Cytokinetics-style case study reconstruction
-- simple position sizing based on probability edge
-- small tests for the key formulas
+## Run locally
 
-## Repo Structure
-
-```text
-biotech-catalyst-event-research/
-  data/
-    pdufa_2025_events.csv
-    biotech_event_returns.csv
-    biotech_price_windows.csv
-    cytokinetics_case_study.csv
-  docs/
-    strategy_overview.md
-    catalyst_probability_model.md
-    event_study_method.md
-    limitations.md
-  notebooks/
-    01_event_study_and_payoffs.ipynb
-    02_probability_gap_case_study.ipynb
-    03_position_sizing_sanity_checks.ipynb
-  src/biotech_catalyst/
-    implied_probability.py
-    checklist_scoring.py
-    event_payoffs.py
-    position_sizing.py
-    risk_metrics.py
-  tests/
-```
-
-## Notebooks
-
-1. `01_event_study_and_payoffs.ipynb`
-   - loads the PDUFA event dataset
-   - calculates approval and CRL payoff distributions
-   - reproduces the break-even approval probability logic
-
-2. `02_probability_gap_case_study.ipynb`
-   - reconstructs the Cytokinetics-style case study
-   - calculates market-implied approval probability from approval/failure prices
-   - uses the presentation's reported 90% model probability consistently
-   - shows the checklist formula separately as a score-sensitivity example
-
-3. `03_position_sizing_sanity_checks.ipynb`
-   - turns probability edge into capped position sizing examples
-   - compares expected return and simple risk diagnostics
-
-The Cytokinetics presentation reports a 90% model probability but does not give item-level checklist scores. Those fields are left missing in the case data. The sensitivity example illustrates the scoring formula; it does not reconstruct the missing scores or provide a new Cytokinetics estimate.
-
-## How To Run
+From the repository root in macOS or Linux, run
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-PYTHONPATH=src pytest
-```
-
-Open the notebooks:
-
-```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
 jupyter notebook notebooks/
 ```
 
-## Important Limitations
-
-This is an educational reconstruction, not investment advice and not a live strategy.
-
-The event sample is small, biotech payoffs are fat-tailed, and approval does not guarantee a positive share-price reaction. Market prices can embed expectations, dilution risk, launch uncertainty, label constraints, and funding risk. The checklist scores are a transparent way to structure judgement, not a statistically proven probability model.
+This reconstruction covers the biotech sleeve of the competition portfolio. The estimates are historical research assumptions and should not be used as investment advice.

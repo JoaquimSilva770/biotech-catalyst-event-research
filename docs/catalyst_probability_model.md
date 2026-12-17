@@ -1,6 +1,6 @@
 # Catalyst Probability Model
 
-Each catalyst is modelled as a two-outcome event:
+I model the decision with two possible share prices.
 
 ```text
 S = current price
@@ -10,7 +10,7 @@ P = market-implied approval probability
 P* = model approval probability
 ```
 
-The approval probability implied by the assumed scenario prices is:
+Solving for the weight on the approval scenario gives
 
 ```text
 P = (S - F) / (A - F)
@@ -18,18 +18,15 @@ P = (S - F) / (A - F)
 
 This is a two-scenario pricing weight conditional on `A` and `F`, with no discounting. It is not an independently observed approval forecast and does not separate risk premia from expectations.
 
-The break-even approval probability can also be written in return space:
+The same calculation works with an upside return and a downside return.
 
 ```text
 breakeven p = abs(D) / (abs(U) + abs(D))
 ```
 
-where:
+Here `U` is the positive return on approval and `D` is the negative return on failure.
 
-- `U` is the upside return if approved
-- `D` is the downside return if the event fails
-
-The checklist structures the judgement behind the model probability estimate `P*`:
+The checklist behind `P*` covers five factors.
 
 - endpoint strength
 - safety
@@ -37,20 +34,20 @@ The checklist structures the judgement behind the model probability estimate `P*
 - CMC/manufacturing risk
 - current standard of care
 
-Each item is scored from 0 to 4, where lower is better. The deck logic used a baseline probability of 80%, an average score of 10, and a five percentage point probability adjustment for each point above or below that average.
+Each item is scored from 0 to 4, where lower is better. The presentation used a baseline probability of 80%, an average score of 10, and a five percentage point probability adjustment for each point above or below that average.
 
-The final edge is:
+I measure the probability gap in the same units as the two probabilities.
 
 ```text
 edge = P* - P
 ```
 
-That edge is only useful if the scenario prices and downside are realistic.
+For example, 0.90 minus 0.60 is a gap of 30 percentage points. The expected share return also depends on the distance between the two scenario prices.
 
 ## Cytokinetics Source Inputs
 
 The source is *Platypus Partners Final Presentation*, page 11 for the scoring rule and page 12 for the Cytokinetics case. The case reports `S = $60.32`, `A = $71.19`, `F = $43.77` and `P* = 90%`, but does not give the five numeric checklist scores. The CSV preserves the reported 90% and leaves the score fields missing. The valuation, probability chart and case-specific sizing diagnostic all use that reported probability.
 
-Recalculating from the displayed prices gives `P = 60.3574%` and a gap of `29.6426` percentage points. The slide reports `60.37%` and `29.63` percentage points. Both reported and recalculated figures are shown in the notebook; the displayed prices are not changed to force an exact match.
+Recalculating from the displayed prices gives `P = 60.3574%` and a gap of `29.6426` percentage points. The slide reports `60.37%` and `29.63` percentage points. The notebook shows both calculations side by side.
 
-The separate checklist sensitivity table uses illustrative total scores. A total of 6 gives 100% under the bounded formula, while 8 gives 90%. Neither total establishes the missing item-level scores. The 100% boundary is a consequence of the scoring rule, not evidence of certain approval or a Cytokinetics forecast.
+The separate checklist sensitivity table uses illustrative total scores. A total of 6 gives 100% under the bounded formula, while 8 gives 90%. Neither total establishes the missing item-level scores. The formula caps the output at 100%. This ceiling does not establish certainty of approval.

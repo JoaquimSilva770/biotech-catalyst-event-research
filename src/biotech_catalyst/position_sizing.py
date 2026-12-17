@@ -25,8 +25,7 @@ def edge_scaled_weight(
 ) -> float:
     """Turn probability edge into a capped long-only position weight.
 
-    This is intentionally simple: no position is taken inside the neutral band,
-    and size increases linearly until it reaches the maximum weight.
+    Weight is zero up to the neutral band and increases linearly above it.
     """
 
     edge = probability_edge(model_probability, implied_probability)
@@ -47,10 +46,7 @@ def kelly_fraction_binary(
     upside_return: float,
     downside_return: float,
 ) -> float:
-    """A rough binary Kelly fraction for a catalyst payoff.
-
-    This is included as a diagnostic, not as a recommended sizing rule.
-    """
+    """Return the long-only Kelly fraction before applying any allocation cap."""
 
     p = clip_probability(approval_probability)
     gain = float(upside_return)

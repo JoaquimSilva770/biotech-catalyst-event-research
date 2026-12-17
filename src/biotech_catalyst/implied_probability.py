@@ -16,13 +16,8 @@ def market_implied_probability(
 ) -> float:
     """Infer the approval probability implied by a two-scenario price tree.
 
-    The setup is:
-
-    current_price = p * approval_price + (1 - p) * failure_price
-
-    Rearranging gives:
-
-    p = (current_price - failure_price) / (approval_price - failure_price)
+    Solve current_price = p * approval_price + (1 - p) * failure_price
+    for p and clip the result to the interval [0, 1].
     """
 
     denominator = approval_price - failure_price

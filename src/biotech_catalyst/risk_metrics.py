@@ -1,4 +1,4 @@
-"""Small risk metrics used in the biotech catalyst notebooks."""
+"""Historical value at risk and drawdown for return series."""
 
 from __future__ import annotations
 

@@ -1,23 +1,9 @@
-# Strategy Overview
+# From the event study to a position
 
-The biotech catalyst sleeve was built around dated FDA/PDUFA events.
+For the UK Investment Competition I looked at biotech companies with FDA decisions due during the investment window. I used the [event study](event_study_method.md) to compare the size of gains and losses around earlier decisions.
 
-The core idea was simple:
+For each candidate the question was how much the share price already reflected the prospect of approval. I set an approval price and a failure price, solved for the probability consistent with the current share price, then compared it with our assessment of the drug.
 
-1. Identify small and mid-cap biotech companies with regulatory decisions inside the competition window.
-2. Estimate the upside price if the event was approved.
-3. Estimate the downside price if the event received a CRL or disappointed.
-4. Back out the market-implied approval probability from those two prices.
-5. Compare that market-implied probability with a model probability estimate.
-6. Only consider names where the probability gap was large enough to justify event risk.
+For Cytokinetics the probability gap was about 29.6 percentage points. The sensitivity of the result to the two prices matters because changing the failure price changes the probability implied by the market even if our assessment of the drug stays the same.
 
-The useful part of this framework is that it forces every trade idea into explicit assumptions:
-
-- what is the approval scenario?
-- what is the failure scenario?
-- what probability is the market implying?
-- what evidence makes the model probability estimate different?
-- how much downside exists if the catalyst fails?
-- what position size fits the event risk?
-
-This repo focuses only on that biotech catalyst process. It does not include the industrial, energy, mining, defence, or ETF sleeve from the wider presentation.
+In the Python [sizing example](../notebooks/03_position_sizing_sanity_checks.ipynb), a gap of five percentage points or less gives zero weight. Above that the weight increases linearly, subject to a 10% cap. Those settings illustrate the rule. The notebook does not reconstruct the portfolio's actual weights.
